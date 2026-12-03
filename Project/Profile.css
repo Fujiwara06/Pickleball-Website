@@ -1,0 +1,339 @@
+:root {
+  --navy: #002752;
+  --sun:  #F2EA1E;
+  --lime: #c8e63c;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { color: #222; background: #fff; }
+
+@font-face {
+  font-family: "Dusty Grunge";
+  src: url("fonts/Dusty Grunge/Dusty Grunge.ttf") format("truetype");
+  font-display: swap;
+}
+
+h1, h2, h3 { font-family: "Dusty Grunge", Impact, fantasy; }
+
+/* =================== NAVBAR =================== */
+.navbar.bg-light {
+  background: var(--navy) !important;
+  border-bottom: 5px solid var(--sun);
+  padding: .6rem 1rem;
+  --bs-navbar-color: rgba(255,255,255,.8);
+  --bs-navbar-hover-color: var(--sun);
+  --bs-navbar-active-color: var(--sun);
+  --bs-navbar-brand-color: var(--sun);
+  --bs-navbar-brand-hover-color: #fff;
+  --bs-navbar-toggler-border-color: rgba(255,255,255,.4);
+  position: relative;
+  z-index: 100000;
+}
+.navbar-brand {
+  font-family: "Dusty Grunge", Impact, fantasy;
+  font-size: 2rem;
+  letter-spacing: 1px;
+  text-shadow: 2px 2px 0 #000;
+}
+.navbar-brand::before {
+  content: "";
+  display: inline-block;
+  width: .6em; height: .6em;
+  margin-right: .45rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,0,0,.4) 0 14%, transparent 15%) 0 0 / 38% 38%, var(--sun);
+  vertical-align: .05em;
+}
+.navbar-toggler-icon { filter: invert(1); }
+.nav-link {
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: .9rem;
+}
+
+/* =================== PROFILE + EDIT PROFILE =================== */
+body:has(.profile-pic),
+body:has(#shortbio) { background: var(--lime); }
+
+/* page headings (override the global h3 rule) */
+body:has(.profile-pic) main h3,
+body:has(#shortbio) main h3,
+body:has(#shortbio) main h4 {
+  margin: 0 0 1.2rem;
+  text-align: center;
+  color: var(--navy);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  transform: skewX(-8deg);
+  text-shadow: 3px 3px 0 #fff;
+}
+body:has(#shortbio) main h4 { font-size: 2rem; margin-top: 1rem; }
+
+/* ---------- PROFILE: left card ---------- */
+.col-md-4.text-center {
+  align-self: flex-start;
+  padding: 2rem 1.5rem;
+  background: var(--navy);
+  border: 6px solid #fff;
+  border-radius: 20px;
+  box-shadow: 8px 8px 0 rgba(0,0,0,.2);
+  color: #fff;
+}
+.col-md-4.text-center h4 {
+  font-family: "Dusty Grunge", Impact, fantasy;
+  color: var(--sun);
+  font-size: 2rem;
+  text-shadow: 2px 2px 0 #000;
+}
+.col-md-4.text-center .text-muted { color: rgba(255,255,255,.75) !important; }
+
+.profile-pic {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 6px solid var(--sun) !important;
+  box-shadow: 6px 6px 0 rgba(0,0,0,.35);
+  background: rgba(255,255,255,.1);
+}
+
+/* ---------- PROFILE: details table ---------- */
+.col-md-8 .table {
+  overflow: hidden;
+  border: 5px solid var(--navy);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 8px 8px 0 var(--navy);
+  --bs-table-bg: #fff;
+}
+.col-md-8 .table th {
+  background: var(--navy);
+  color: var(--sun);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-size: .8rem;
+}
+.col-md-8 .table td { color: var(--navy); font-weight: 600; }
+
+/* ---------- EDIT PROFILE: form cards ---------- */
+body:has(#shortbio) main form {
+  margin-bottom: 2.5rem !important;
+  padding: 2rem 1.5rem;
+  background: var(--navy);
+  border: 6px solid #fff;
+  border-radius: 20px;
+  box-shadow: 8px 8px 0 rgba(0,0,0,.2);
+}
+body:has(#shortbio) .form-label {
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+body:has(#shortbio) .form-label small { text-transform: none; letter-spacing: 0; color: #cfd8e6 !important; }
+
+.form-control, .form-select {
+  border: 3px solid #fff;
+  border-radius: 8px;
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--sun);
+  box-shadow: 0 0 0 3px rgba(242,234,30,.4);
+}
+.form-control:disabled { background: #d9dde3; color: #666; }
+
+/* ---------- buttons (both pages) ---------- */
+main .btn-primary {
+  padding: .4rem 1.5rem;
+  border: 0;
+  border-radius: 50px;
+  background: var(--sun);
+  color: var(--navy);
+  font-family: "Dusty Grunge", Impact, fantasy;
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+  box-shadow: 0 5px 0 #000;
+}
+main .btn-primary:hover { background: #fff35c; color: var(--navy); }
+main .btn-primary:active { transform: translateY(5px); box-shadow: none; }
+
+main .btn-outline-secondary {
+  padding: .4rem 1.3rem;
+  border: 3px solid #fff;
+  border-radius: 50px;
+  background: transparent;
+  color: #fff;
+  font-weight: 700;
+}
+main .btn-outline-secondary:hover { background: #fff; color: var(--navy); }
+
+/* ---------- alerts ---------- */
+.alert { border: 3px solid var(--navy); border-radius: 12px; font-weight: 700; }
+.alert-success { background: #fff; color: var(--navy); }
+.alert-danger  { background: #ffe0e0; color: #8a1c1c; border-color: #8a1c1c; }
+
+/* navbar search (small) */
+.navbar form.d-flex { align-items: center; margin: 0; }
+
+.navbar form.d-flex .form-control {
+  width: 190px;
+  min-width: 0;
+  height: 34px;
+  padding: 0 .9rem;
+  border: 2px solid #fff;
+  border-radius: 50px;
+  font-size: .85rem;
+}
+.navbar form.d-flex .form-control:focus {
+  border-color: var(--sun);
+  box-shadow: 0 0 0 3px rgba(242,234,30,.4);
+}
+
+.navbar form.d-flex button,
+.navbar form.d-flex button[type="submit"] {
+  display: inline-block;
+  width: auto;
+  height: 34px;
+  margin: 0;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 50px;
+  background: var(--sun);
+  color: var(--navy);
+  font-family: "Dusty Grunge", Impact, fantasy;
+  font-size: .95rem;
+  line-height: 34px;
+  letter-spacing: 1px;
+  box-shadow: 0 3px 0 #000;
+}
+.navbar form.d-flex button::after { content: none; }
+.navbar form.d-flex button:hover { background: #fff35c; color: var(--navy); }
+.navbar form.d-flex button:active { transform: translateY(3px); box-shadow: none; }
+
+/* on phones the search goes full width under the menu */
+@media (max-width: 991px) {
+  .navbar form.d-flex { margin-top: .5rem; }
+  .navbar form.d-flex .form-control { width: 100%; }
+}
+
+/* ---------- game history on the profile ---------- */
+.history-title { margin-top: 2.5rem !important; }
+
+.history-box {
+  padding: 1.2rem;
+  background: var(--navy);
+  border: 5px solid #fff;
+  border-radius: 16px;
+  box-shadow: 8px 8px 0 rgba(0,0,0,.2);
+  color: #fff;
+}
+
+.history-summary {
+  display: flex;
+  gap: 1.5rem;
+  padding-bottom: .8rem;
+  border-bottom: 2px solid rgba(255,255,255,.2);
+  font-weight: 700;
+}
+.history-summary b { margin-left: .3rem; color: var(--sun); font-size: 1.2rem; }
+
+.history-list { max-height: 340px; overflow-y: auto; }
+
+.history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .8rem 0;
+  border-bottom: 2px solid rgba(255,255,255,.15);
+}
+.history-item:last-child { border-bottom: 0; }
+.history-item small { color: #cfd8e6; }
+
+.history-empty { margin: 1rem 0; color: #cfd8e6; }
+.history-note { margin: .8rem 0 0; font-size: .8rem; color: #cfd8e6; }
+
+.score-badge {
+  display: inline-block;
+  padding: .2rem 1rem;
+  border-radius: 50px;
+  background: var(--sun);
+  color: var(--navy);
+  font-family: "Dusty Grunge", Impact, fantasy;
+  font-size: 1.2rem;
+  white-space: nowrap;
+}
+.score-badge.none {
+  background: rgba(255,255,255,.15);
+  color: #cfd8e6;
+  font-family: system-ui, sans-serif;
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.result-box { display: flex; align-items: center; gap: .7rem; }
+.score-text {
+  font-family: "Dusty Grunge", Impact, fantasy;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+  color: #fff;
+}
+
+/* ---------- sports picker (Edit Profile) ---------- */
+.sport-pick { display: flex; flex-wrap: wrap; gap: .6rem; }
+.sport-chip input { display: none; }
+.sport-chip span {
+  display: inline-block;
+  padding: .3rem 1.1rem;
+  border: 3px solid #fff;
+  border-radius: 50px;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sport-chip:has(input:checked) span { background: var(--sun); border-color: var(--sun); color: var(--navy); }
+
+/* ---------- rating box (Profile) ---------- */
+.rating-box {
+  padding: 1.2rem;
+  background: var(--navy);
+  border: 5px solid #fff;
+  border-radius: 16px;
+  box-shadow: 8px 8px 0 rgba(0,0,0,.2);
+  color: #fff;
+}
+.rating-top { display: flex; align-items: center; gap: 1rem; margin-bottom: .8rem; }
+.rating-num {
+  color: var(--sun);
+  font-family: "Dusty Grunge", Impact, fantasy;
+  font-size: 3.5rem;
+  line-height: 1;
+}
+.rating-num.none { color: #cfd8e6; font-size: 2rem; }
+.tier-badge {
+  padding: .2rem 1.2rem;
+  border-radius: 50px;
+  background: var(--sun);
+  color: var(--navy);
+  font-family: "Dusty Grunge", Impact, fantasy;
+  font-size: 1.3rem;
+}
+.rating-bar { height: 14px; border-radius: 50px; background: rgba(255,255,255,.2); overflow: hidden; }
+.rating-bar span { display: block; height: 100%; border-radius: 50px; background: var(--sun); }
+.rating-scale { display: flex; justify-content: space-between; margin-top: .4rem; }
+.rating-scale small { color: #cfd8e6; font-size: .7rem; }
+
+/* ---------- Communities cards ---------- */
+.rating-tag {
+  display: block;
+  margin: 0 auto .4rem;
+  padding: .1rem .8rem;
+  width: fit-content;
+  border-radius: 50px;
+  background: var(--sun);
+  color: var(--navy);
+  font-size: .75rem;
+  font-weight: 800;
+}
+.sports-line { display: block; margin-bottom: .4rem; color: #666; font-weight: 600; }

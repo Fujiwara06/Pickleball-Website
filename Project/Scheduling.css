@@ -1,0 +1,291 @@
+:root {
+  --navy: #002752;
+  --sun:  #F2EA1E;
+  --lime: #c8e63c;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { color: #222; background: #fff; }
+
+@font-face {
+  font-family: "Dusty Grunge";
+  src: url("fonts/Dusty Grunge/Dusty Grunge.ttf") format("truetype");
+  font-display: swap;
+}
+
+h1, h2, h3 { font-family: "Dusty Grunge", Impact, fantasy; }
+
+
+/* ===== SCHEDULING | calendar-style time slots ===== */
+body { background: var(--lime); }
+
+.sched-wrap { padding-top: 2rem; padding-bottom: 2rem; max-width: 1000px; }
+
+.page-title {
+  color: var(--navy);
+  font-size: clamp(3rem, 8vw, 6rem);
+  transform: skewX(-8deg);
+  text-shadow: 4px 4px 0 #fff, 8px 8px 0 rgba(0,0,0,.2);
+}
+
+/* ---------- week days ---------- */
+.days {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .7rem;
+  margin: 1.5rem 0 2rem;
+}
+.days .btn {
+  min-width: 80px;
+  border: 4px solid var(--navy);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--navy);
+  font-weight: 800;
+  line-height: 1.3;
+  box-shadow: 4px 4px 0 var(--navy);
+}
+.days .btn.btn-warning { background: var(--sun); }
+.days .btn.disabled { opacity: .35; box-shadow: none; }
+
+/* ---------- time slots ---------- */
+.group {
+  margin: 1.5rem 0 .8rem;
+  color: var(--navy);
+  font-family: "Dusty Grunge", Impact, fantasy;
+  font-size: 2rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: .8rem;
+}
+
+.slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: .8rem 1rem;
+  border: 4px solid var(--navy);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--navy);
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--navy);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.slot:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--navy); }
+
+.slot input { position: absolute; opacity: 0; pointer-events: none; }
+
+.slot .time {
+  font-family: "Dusty Grunge", Impact, fantasy;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+.slot .until { font-size: .8rem; opacity: .7; margin-bottom: .5rem; }
+.slot .status {
+  align-self: flex-start;
+  padding: .1rem .6rem;
+  border-radius: 50px;
+  background: var(--lime);
+  font-size: .75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+/* some players already booked */
+.slot.partial .status { background: var(--sun); }
+
+/* picked */
+.slot:has(input:checked) { background: var(--navy); color: var(--sun); }
+.slot:has(input:checked) .status { background: var(--sun); color: var(--navy); }
+
+/* closed / full */
+.slot.closed {
+  background: #d9dde3;
+  color: #888;
+  border-color: #888;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+.slot.closed:hover { transform: none; box-shadow: none; }
+.slot.closed .time { text-decoration: line-through; }
+.slot.closed .status { background: #ff6b6b; color: #fff; }
+
+/* ---------- summary bar ---------- */
+.summary {
+  position: sticky;
+  bottom: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding: 1rem 1.5rem;
+  border: 5px solid #fff;
+  border-radius: 20px;
+  background: var(--navy);
+  color: #fff;
+  box-shadow: 8px 8px 0 rgba(0,0,0,.25);
+}
+
+.stepper { display: flex; align-items: center; gap: .5rem; font-weight: 700; }
+.stepper button {
+  width: 34px; height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sun);
+  color: var(--navy);
+  font-weight: 800;
+}
+.stepper input {
+  width: 40px;
+  border: 0;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: 800;
+}
+
+.types { display: flex; gap: .5rem; }
+.pill {
+  padding: .3rem 1rem;
+  border: 3px solid #fff;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.pill input { display: none; }
+.pill:has(input:checked) { background: var(--sun); border-color: var(--sun); color: var(--navy); }
+
+.total {
+  color: var(--sun);
+  font-family: "Dusty Grunge", Impact, fantasy;
+  font-size: 2rem;
+  letter-spacing: 1px;
+}
+
+.book {
+  padding: .4rem 2rem;
+  border: 0;
+  border-radius: 50px;
+  background: var(--sun);
+  color: var(--navy);
+  font-family: "Dusty Grunge", Impact, fantasy;
+  font-size: 1.5rem;
+  box-shadow: 0 5px 0 #000;
+}
+.book:active { transform: translateY(5px); box-shadow: none; }
+
+@media (max-width: 575px) {
+  .slots { grid-template-columns: repeat(2, 1fr); }
+  .summary { justify-content: center; }
+}
+
+.days .btn {
+  min-width: 70px;
+  padding: .4rem .6rem;
+  font-size: .9rem;
+}
+
+.total .off {
+  display: inline-block;
+  margin-left: .5rem;
+  padding: .1rem .7rem;
+  border-radius: 50px;
+  background: var(--lime);
+  color: var(--navy);
+  font-family: system-ui, sans-serif;
+  font-size: .8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+/* navbar search (small) */
+.navbar form.d-flex { align-items: center; margin: 0; }
+
+.navbar form.d-flex .form-control {
+  width: 190px;
+  min-width: 0;
+  height: 34px;
+  padding: 0 .9rem;
+  border: 2px solid #fff;
+  border-radius: 50px;
+  font-size: .85rem;
+}
+.navbar form.d-flex .form-control:focus {
+  border-color: var(--sun);
+  box-shadow: 0 0 0 3px rgba(242,234,30,.4);
+}
+
+.navbar form.d-flex button,
+.navbar form.d-flex button[type="submit"] {
+  display: inline-block;
+  width: auto;
+  height: 34px;
+  margin: 0;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 50px;
+  background: var(--sun);
+  color: var(--navy);
+  font-family: "Dusty Grunge", Impact, fantasy;
+  font-size: .95rem;
+  line-height: 34px;
+  letter-spacing: 1px;
+  box-shadow: 0 3px 0 #000;
+}
+.navbar form.d-flex button::after { content: none; }   /* removes the arrow */
+.navbar form.d-flex button:hover { background: #fff35c; color: var(--navy); }
+.navbar form.d-flex button:active { transform: translateY(3px); box-shadow: none; }
+
+/* on phones the search goes full width under the menu */
+@media (max-width: 991px) {
+  .navbar form.d-flex { margin-top: .5rem; }
+  .navbar form.d-flex .form-control { width: 100%; }
+}
+
+.slot .roster {
+  list-style: none;
+  margin-top: .55rem;
+  padding-top: .45rem;
+  border-top: 2px dashed rgba(0, 39, 82, .2);
+  font-size: .78rem;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.slot .roster li {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.slot:has(input:checked) .roster {
+  border-top-color: rgba(242, 234, 30, .45);
+  color: #fff;
+}
+
+.slot.closed .roster {
+  border-top-color: rgba(136, 136, 136, .35);
+  color: #666;
+}
+
+.guest-box { margin-top: 1.5rem; }
+.guest-box:empty { display: none; }
+.guest-title { margin-bottom: .6rem; color: var(--navy); font-weight: 800; }
+.guest-box input {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  margin-bottom: .6rem;
+  padding: .6rem .9rem;
+  border: 3px solid var(--navy);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 1rem;
+}

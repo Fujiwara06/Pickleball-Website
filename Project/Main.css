@@ -1,0 +1,218 @@
+/* ===== MAIN PAGE | navy + yellow + lime ===== */
+:root {
+  --navy: #002752;
+  --sun:  #F2EA1E;
+  --lime: #c8e63c;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { color: #222; background: var(--navy); }
+
+@font-face {
+  font-family: "Dusty Grunge";
+  src: url("fonts/Dusty Grunge/Dusty Grunge.ttf") format("truetype");
+  font-display: swap;
+}
+
+h1, h2, h3 { font-family: "Dusty Grunge", Impact, fantasy; }
+
+/* =================== NAVBAR =================== */
+.navbar.bg-light {
+  background: var(--navy) !important;
+  border-bottom: 5px solid var(--sun);
+  padding: .45rem 1rem;
+  --bs-navbar-color: rgba(255,255,255,.8);
+  --bs-navbar-hover-color: var(--sun);
+  --bs-navbar-active-color: var(--sun);
+  --bs-navbar-brand-color: var(--sun);
+  --bs-navbar-brand-hover-color: #fff;
+  --bs-navbar-toggler-border-color: rgba(255,255,255,.4);
+  position: relative;
+  z-index: 100000;
+}
+.navbar-brand {
+  font-family: "Dusty Grunge", Impact, fantasy;
+  font-size: 1.75rem;
+  letter-spacing: 1px;
+  text-shadow: 2px 2px 0 #000;
+}
+.navbar-brand::before {
+  content: "";
+  display: inline-block;
+  width: .6em; height: .6em;
+  margin-right: .45rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,0,0,.4) 0 14%, transparent 15%) 0 0 / 38% 38%, var(--sun);
+  vertical-align: .05em;
+}
+.navbar-toggler-icon { filter: invert(1); }
+.nav-link {
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-size: .85rem;
+}
+
+/* =================== HERO (lime) =================== */
+.hero {
+  position: relative;
+  z-index: 3;
+  padding: 2.75rem 1.5rem 6.5rem;
+  text-align: center;
+  background: var(--lime);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3rem), 0 100%);
+}
+.hero h2 {
+  color: var(--navy);
+  font-size: clamp(2.6rem, 6.5vw, 5.2rem);
+  line-height: 1;
+  transform: skewX(-8deg);
+  text-shadow: 3px 3px 0 #fff, 7px 7px 0 rgba(0,0,0,.2);
+}
+.hero h3 {
+  margin: 1rem 0 1.5rem;
+  color: var(--navy);
+  font-size: clamp(1rem, 2vw, 1.45rem);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .9rem;
+}
+
+/* buttons (links, so they don't touch the carousel arrows) */
+.btn-sport {
+  display: inline-block;
+  padding: .48rem 1.65rem;
+  border-radius: 50px;
+  background: var(--navy);
+  color: var(--sun);
+  font-family: "Dusty Grunge", Impact, fantasy;
+  font-size: 1.25rem;
+  letter-spacing: 1px;
+  text-decoration: none;
+  box-shadow: 0 5px 0 #000;
+}
+.btn-sport:hover { color: #fff; }
+.btn-sport:active { transform: translateY(5px); box-shadow: none; }
+.btn-sport::after { content: "  \2192"; }
+
+.btn-light {                         /* second button = white */
+  background: #fff;
+  color: var(--navy);
+}
+.btn-light:hover { color: var(--navy); background: #f2f2f2; }
+
+/* =================== NEARBY COURTS (navy) =================== */
+.nearby {
+  position: relative;
+  margin-top: -3rem;
+  padding: 6.5rem 1rem 5rem;
+  background: var(--navy);
+  overflow: hidden;      /* stops the tilted photo from causing a sideways scroll */
+}
+
+.main-image .carousel {
+  overflow: hidden;
+  border: 5px solid #fff;
+  box-shadow: 10px 10px 0 var(--sun);
+  transform: rotate(-4deg);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.main-image .carousel:hover {
+  transform: rotate(0) scale(1.03);
+  box-shadow: 15px 15px 0 var(--sun);
+}
+.main-image .carousel-item img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center;
+}
+.carousel-control-prev-icon, .carousel-control-next-icon {
+  background-color: var(--navy);
+  border-radius: 50%;
+  padding: 1.25rem;
+  background-size: 50%;
+}
+
+.near-label {
+  display: inline-block;
+  margin-bottom: .8rem;
+  padding: .18rem .85rem;
+  background: var(--sun);
+  color: var(--navy);
+  font-size: .8rem;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  transform: skewX(-8deg);
+}
+.city-title {
+  margin-bottom: 1.5rem;
+  color: #fff;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1;
+  transform: skewX(-8deg);
+  text-shadow: 3px 3px 0 var(--sun), 7px 7px 0 #000;
+}
+.nearby .btn-sport {
+  background: var(--sun);
+  color: var(--navy);
+}
+
+/* =================== COURTS PAGE =================== */
+.card-img-top { width: 100%; height: 230px; object-fit: cover; }
+
+@media (max-width: 767px) {
+  .hero { padding: 2.25rem 1rem 5.5rem; }
+  .nearby { padding: 5.5rem 1.25rem 3.5rem; }
+  .main-image .carousel { transform: none; }
+}
+
+/* navbar search (small) */
+.navbar form.d-flex { align-items: center; margin: 0; }
+
+.navbar form.d-flex .form-control {
+  width: 185px;
+  min-width: 0;
+  height: 33px;
+  padding: 0 .85rem;
+  border: 2px solid #fff;
+  border-radius: 50px;
+  font-size: .82rem;
+}
+.navbar form.d-flex .form-control:focus {
+  border-color: var(--sun);
+  box-shadow: 0 0 0 3px rgba(242,234,30,.4);
+}
+
+.navbar form.d-flex button,
+.navbar form.d-flex button[type="submit"] {
+  display: inline-block;
+  width: auto;
+  height: 33px;
+  margin: 0;
+  padding: 0 .95rem;
+  border: 0;
+  border-radius: 50px;
+  background: var(--sun);
+  color: var(--navy);
+  font-family: "Dusty Grunge", Impact, fantasy;
+  font-size: .92rem;
+  line-height: 33px;
+  letter-spacing: 1px;
+  box-shadow: 0 3px 0 #000;
+}
+.navbar form.d-flex button::after { content: none; }   /* removes the arrow */
+.navbar form.d-flex button:hover { background: #fff35c; color: var(--navy); }
+.navbar form.d-flex button:active { transform: translateY(3px); box-shadow: none; }
+
+/* on phones the search goes full width under the menu */
+@media (max-width: 991px) {
+  .navbar form.d-flex { margin-top: .5rem; }
+  .navbar form.d-flex .form-control { width: 100%; }
+}

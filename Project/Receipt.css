@@ -1,0 +1,86 @@
+/* ===== RECEIPT (looks like a paper receipt) ===== */
+.rc-wrap { padding: 2rem 1rem 3rem; }
+
+.rc-paper {
+  max-width: 360px;
+  margin: 0 auto;
+  padding: 2rem 1.6rem 1.6rem;
+  background: #fff;
+  color: #111;
+  text-align: center;
+  font-family: system-ui, "Segoe UI", sans-serif;
+  box-shadow: 8px 8px 0 rgba(0,0,0,.2);
+}
+
+.rc-title { margin-bottom: 1.3rem; font-size: 1.9rem; font-weight: 800; letter-spacing: 1px; }
+.rc-venue { font-size: 1.4rem; line-height: 1.2; text-transform: uppercase; }
+.rc-addr  { margin: .3rem 0 .6rem; font-size: 1.1rem; line-height: 1.3; }
+.rc-strong { font-size: 1.15rem; font-weight: 800; line-height: 1.4; }
+
+/* dotted dividers */
+.rc-dots {
+  height: 0;
+  margin: 1.3rem 0;
+  border: 0;
+  border-top: 4px dotted #111;
+  opacity: 1;
+}
+.rc-short {
+  width: 45%;
+  height: 0;
+  margin: 1rem 0 .6rem auto;
+  border-top: 3px dotted #111;
+}
+
+.rc-center { font-size: 1rem; line-height: 1.5; }
+
+/* item lines: name on the left, amount on the right */
+.rc-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: .45rem;
+  text-align: left;
+  font-size: .95rem;
+}
+.rc-line span:last-child { white-space: nowrap; }
+
+.rc-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.1rem;
+}
+.rc-total b { font-weight: 800; }
+
+.rc-info   { margin: 1.4rem 0 .8rem; font-size: .85rem; line-height: 1.5; color: #444; }
+.rc-thanks { margin-bottom: 1rem; font-size: 1.05rem; }
+
+.rc-barcode {
+  display: flex;
+  justify-content: center;
+  height: 48px;
+  overflow: hidden;
+}
+.rc-barcode i { display: block; height: 100%; }
+
+/* buttons under the receipt */
+.rc-actions { margin-top: 1.5rem; text-align: center; }
+.rc-actions a { display: block; margin-top: .8rem; color: var(--navy); font-weight: 700; }
+.rc-print {
+  padding: .45rem 2rem;
+  border: 0;
+  border-radius: 50px;
+  background: var(--navy);
+  color: var(--sun);
+  font-family: "Dusty Grunge", Impact, fantasy;
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+  box-shadow: 0 5px 0 #000;
+}
+.rc-print:active { transform: translateY(5px); box-shadow: none; }
+
+@media print {
+  .navbar, .no-print { display: none !important; }
+  body { background: #fff; }
+  .rc-paper { box-shadow: none; }
+}
